@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare the ciphers - Cipher Toolkit</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-stage="calm">
+  <main id="main" class="page">
+    <div class="page-head">
+      <h1>Same message, three disguises</h1>
+      <p class="lead">Run one message through every cipher and compare the letter counts. What a cipher leaves behind is what an attacker uses.</p>
+    </div>
+
+    <section class="panel pad">
+      <div class="form-grid">
+        <div class="field wide">
+          <label for="text">Message</label>
+          <textarea id="text" class="mono" rows="5" spellcheck="false"></textarea>
+          <p class="hint">Letter counts only become clear with a longer message, so a sample is loaded for you.</p>
+        </div>
+        <div class="field">
+          <label for="shift">Caesar shift</label>
+          <input id="shift" class="mono" type="number" value="3" step="1">
+        </div>
+        <div class="field">
+          <label for="keyword">Vigenère keyword</label>
+          <input id="keyword" class="mono" value="VIOLET" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="subkey">Substitution key</label>
+          <input id="subkey" class="mono" placeholder="Blank picks a random key" autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="go" type="button">Compare</button>
+        <button class="btn ghost" id="reroll" type="button">Compare with a new random key</button>
+      </div>
+      <p class="hint bad" id="err" hidden></p>
+    </section>
+
+    <section class="panel pad" id="results" aria-live="polite" hidden></section>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/compare.js"></script>
+</body>
+</html>

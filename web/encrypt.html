@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encrypt and decrypt - Cipher Toolkit</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-stage="calm">
+  <main id="main" class="page">
+    <div class="page-head">
+      <h1>Encrypt and decrypt</h1>
+      <p class="lead">Choose a cipher, set a key and type a message. The Java classes do the work and the reactor reacts.</p>
+    </div>
+
+    <section class="panel console">
+      <div class="controls">
+        <div class="field">
+          <label id="lblCipher">Cipher</label>
+          <div class="seg" id="cipher" role="group" aria-labelledby="lblCipher">
+            <button type="button" data-c="caesar" aria-pressed="true">Caesar</button>
+            <button type="button" data-c="substitution" aria-pressed="false">Substitution</button>
+            <button type="button" data-c="vigenere" aria-pressed="false">Vigenère</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="key">Key</label>
+          <div class="inline">
+            <input id="key" class="mono" autocomplete="off" spellcheck="false">
+            <button class="btn ghost small" id="randomKey" type="button">Random key</button>
+          </div>
+          <p class="hint" id="hint"></p>
+        </div>
+        <div class="field">
+          <label for="text">Message</label>
+          <textarea id="text" class="mono" rows="6" spellcheck="false">Hello, World!</textarea>
+        </div>
+        <div class="actions">
+          <button class="btn" id="enc" type="button">Encrypt</button>
+          <button class="btn ghost" id="dec" type="button">Decrypt</button>
+        </div>
+      </div>
+
+      <div class="results">
+        <div class="field">
+          <label>Result</label>
+          <div class="out empty" id="out" aria-live="polite">Encrypt or decrypt a message and the result appears here.</div>
+          <div class="actions">
+            <button class="btn ghost small" id="use" type="button">Use result as the message</button>
+            <button class="btn ghost small" id="copy" type="button">Copy</button>
+          </div>
+        </div>
+        <div class="field">
+          <label id="stripLabel">What the key does</label>
+          <div id="strip" aria-labelledby="stripLabel"></div>
+          <p class="hint" id="explain"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/encrypt.js"></script>
+</body>
+</html>

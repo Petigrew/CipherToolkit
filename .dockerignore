@@ -1,0 +1,7 @@
+.git
+out
+bin
+docs
+scene-src
+node_modules
+*.md

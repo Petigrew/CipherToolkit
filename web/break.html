@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Break a cipher - Cipher Toolkit</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-stage="calm">
+  <main id="main" class="page">
+    <div class="page-head">
+      <h1>Break a cipher</h1>
+      <p class="lead">The Java server locks your message with a secret key, then attacks the ciphertext without ever seeing that key.</p>
+    </div>
+
+    <section class="panel console">
+      <div class="controls">
+        <div class="field">
+          <label id="lblCipher">Cipher to break</label>
+          <div class="seg" id="cipher" role="group" aria-labelledby="lblCipher">
+            <button type="button" data-c="caesar" aria-pressed="true">Caesar</button>
+            <button type="button" data-c="substitution" aria-pressed="false">Substitution</button>
+            <button type="button" data-c="vigenere" aria-pressed="false">Vigenère</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="key">Secret key</label>
+          <input id="key" class="mono" autocomplete="off" spellcheck="false">
+          <p class="hint" id="hint"></p>
+        </div>
+        <div class="field">
+          <label for="text">Message to lock and attack</label>
+          <textarea id="text" class="mono" rows="9" spellcheck="false"></textarea>
+          <p class="hint">The attacks read letter statistics, so a longer message breaks more cleanly.</p>
+        </div>
+        <div class="actions">
+          <button class="btn" id="go" type="button">Break it</button>
+        </div>
+      </div>
+
+      <div class="results" id="results" aria-live="polite">
+        <div class="out empty">Pick a cipher and press Break it. The three steps of the attack appear here.</div>
+      </div>
+    </section>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/break.js"></script>
+</body>
+</html>

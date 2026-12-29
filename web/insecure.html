@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why classical ciphers fail - Cipher Toolkit</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-stage="calm">
+  <main id="main" class="page">
+    <div class="page-head">
+      <h1>Why classical ciphers fail</h1>
+      <p class="lead">A huge number of keys sounds safe. It is not, because a good attacker never tries the keys one by one.</p>
+    </div>
+
+    <section class="panel pad">
+      <h2>Counting keys</h2>
+      <p class="note">Bars are on a log scale: every step to the right is ten times more keys. Slide the Vigenère keyword length to see how fast its key count grows.</p>
+      <div class="logbars" id="logbars"></div>
+      <div class="slider">
+        <label for="len">Vigenère keyword length</label>
+        <input id="len" type="range" min="1" max="30" value="8">
+        <output id="lenOut" for="len">8 letters</output>
+      </div>
+      <p class="timeline" id="timeline"></p>
+    </section>
+
+    <section class="panel pad">
+      <h2>But nobody searches them all</h2>
+      <p class="note">The server just locked a message with each cipher and attacked it without the key. These are real timings from the Java code on this computer.</p>
+      <div class="ledger" id="ledger"><div><span>Running the attacks</span><b>&hellip;</b><small>One moment</small></div></div>
+      <div class="actions">
+        <button class="btn" id="again" type="button">Run the attacks again</button>
+        <a class="btn ghost" href="/break.html">Watch them step by step</a>
+      </div>
+    </section>
+
+    <section class="panel pad">
+      <h2>What modern encryption does differently</h2>
+      <div class="defs">
+        <div class="def"><h3>Keys too big to search</h3><p>AES-128 uses a 128-bit key: about 3.4 × 10³⁸ possibilities. The number alone is not the point, but at that size even a lucky guess is out of reach.</p></div>
+        <div class="def"><h3>Output that looks random</h3><p>A modern cipher leaves no letter counts to read. The index of coincidence and the frequency charts you saw on the Compare page carry no signal.</p></div>
+        <div class="def"><h3>Every bit depends on every other</h3><p>Change one bit of the message or key and about half the output changes. Classical ciphers change one letter at a time, so patterns survive.</p></div>
+        <div class="def"><h3>Open design, secret key</h3><p>Everyone can read how AES works and it stays safe, because only the key is secret. Classical ciphers hide behind their method, and once the method is known they fall.</p></div>
+      </div>
+    </section>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/insecure.js"></script>
+</body>
+</html>

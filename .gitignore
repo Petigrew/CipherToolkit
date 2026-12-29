@@ -1,0 +1,16 @@
+# compiled Java
+out/
+bin/
+*.class
+
+# editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# only needed if you rebuild the animation from scene-src
+node_modules/
+
+# Vercel
+.vercel/
